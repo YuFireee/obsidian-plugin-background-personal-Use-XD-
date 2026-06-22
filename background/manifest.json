@@ -1,0 +1,9 @@
+{
+  "id": "background",
+  "name": "Background",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "Local image background slideshow with random order",
+  "author": "YuFire",
+  "isDesktopOnly": true
+}

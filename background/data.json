@@ -1,0 +1,12 @@
+{
+  "imageDir": "",
+  "images": [
+
+  ],
+  "autoScan": true,
+  "opacity": 0.6,
+  "size": "cover",
+  "position": "center",
+  "interval": 300,
+  "random": true
+}
