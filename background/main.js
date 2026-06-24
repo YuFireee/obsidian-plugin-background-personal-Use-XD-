@@ -298,26 +298,39 @@ module.exports = class BgSlideshowPlugin extends Plugin {
     };
   }
 
+  shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
   startSlideshow() {
     const images = this.settings.images;
     if (!images || images.length === 0) return;
 
-    let lastIndex = -1;
+    // Build shuffled queue; reshuffle when exhausted
+    let queue = this.settings.random ? this.shuffle(images) : [...images];
+    let idx = 0;
 
     const showNext = () => {
-      let nextIdx;
-      if (this.settings.random) {
+      if (idx >= queue.length) {
+        // Reshuffle, ensuring last of old queue ≠ first of new
+        let newQueue;
         do {
-          nextIdx = Math.floor(Math.random() * images.length);
-        } while (nextIdx === lastIndex && images.length > 1);
-      } else {
-        nextIdx = (lastIndex + 1) % images.length;
+          newQueue = this.shuffle(images);
+        } while (newQueue.length > 1 && newQueue[0] === queue[queue.length - 1]);
+        queue = newQueue;
+        idx = 0;
       }
-      const fullPath = path.join(this.settings.imageDir, images[nextIdx]);
+      const fileName = queue[idx];
+      const fullPath = path.join(this.settings.imageDir, fileName);
       const dataUri = loadImageAsDataUri(fullPath);
       if (dataUri) {
         this.bgEl.style.backgroundImage = `url("${dataUri}")`;
-        lastIndex = nextIdx;
+        idx++;
       }
     };
 
